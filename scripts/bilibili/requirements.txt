@@ -1,0 +1,18 @@
+# Andy-bili-download 运行依赖
+#
+# 核心链路**只依赖标准库**（urllib/json/hashlib），所以零安装也能跑通
+# 「解析 + 下视频 + 封面 + 弹幕 + 字幕」。下面这些只影响画质上限与容错：
+#
+#   imageio-ffmpeg → DASH 音画合并 + mp3/wav 转码。
+#                    缺了会自动退到整段 durl（画质上限降到 ≤720P，且无 mp3/audio）
+#   yt-dlp         → API 失败时的兜底解析/下载；也是唯一能读浏览器 cookie 的通道
+#   Pillow         → 封面统一转 JPEG（webP/PNG → jpg）。缺了就原样另存
+#
+# 跑 `python bili_download.py --selfcheck` 可实看到缺什么、影响哪些功能。
+
+# ---- 强烈建议 ----
+imageio-ffmpeg>=0.6      # 静态 ffmpeg，自带 libmp3lame，不污染 PATH
+
+# ---- 可选 ----
+yt-dlp>=2026.7.4         # 兜底路径（保持较新以获得反爬修复）
+# Pillow                 # 封面格式统一

@@ -1,0 +1,22 @@
+# douyin-download 运行依赖
+#
+# 分层说明（用 `python douyin_download.py --selfcheck` 可实测齐备情况）：
+#   核心   = requests + imageio-ffmpeg   → video / cover / images / mp3 / audio 全能跑
+#   可选 A = yt-dlp                      → 仅「解析兜底」与「视频下载兜底」用得到
+#   可选 B = node + playwright           → 仅「浏览器兜底」用得到（最难的那批链接）
+#   可选 C = Pillow                      → 仅 refetch_cover 把 webp/png 转 JPEG 时用；
+#                                          缺了会退化为另存 .webp（后缀与内容一致）
+
+# ---- 核心 ----
+requests>=2.34,<3
+imageio-ffmpeg>=0.6         # 提供静态 ffmpeg，用于 mp3 转码 / 抽 WAV（不依赖系统 PATH）
+
+# ---- 可选 A ----
+yt-dlp>=2026.7.4            # 解析兜底 + 页面直下兜底（保持最新以获反爬修复）
+
+# ---- 可选 B（Node 侧，不在本文件安装）----
+#   npm i playwright      （或复用 WorkBuddy 托管 node_modules）
+#   本机需装有 Chrome；无需 `playwright install` 下载内核
+
+# ---- 可选 C ----
+# Pillow
